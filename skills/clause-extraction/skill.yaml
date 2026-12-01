@@ -6,3 +6,9 @@ metadata:
 spec:
   title: clause-extraction
   description: "Finds and labels key clauses in a contract (liability, indemnity, termination, payment, IP, data privacy, renewal, governing law) with verbatim text and page numbers. Use after contract-intake."
+  source:
+    repository:
+      url: https://github.com/Yashmusk/contract-risk-management
+      branch: main
+      commit: 87da1578eae300f4cec3e3a32ff7ce5c513e641a
+      subfolder: skills/clause-extraction

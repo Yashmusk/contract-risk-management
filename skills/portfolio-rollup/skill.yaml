@@ -6,3 +6,9 @@ metadata:
 spec:
   title: portfolio-rollup
   description: "Combines up to 10 contract risk registers into one portfolio view: top risks, repeating patterns and worst contracts. Use after the human reviewer approves the registers."
+  source:
+    repository:
+      url: https://github.com/Yashmusk/contract-risk-management
+      branch: main
+      commit: 87da1578eae300f4cec3e3a32ff7ce5c513e641a
+      subfolder: skills/portfolio-rollup
