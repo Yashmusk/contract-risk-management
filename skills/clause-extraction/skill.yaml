@@ -1,0 +1,8 @@
+apiVersion: ar.dev/v1alpha1
+kind: Skill
+metadata:
+  name: clause-extraction
+  tag: 1.0.0
+spec:
+  title: clause-extraction
+  description: "Finds and labels key clauses in a contract (liability, indemnity, termination, payment, IP, data privacy, renewal, governing law) with verbatim text and page numbers. Use after contract-intake."

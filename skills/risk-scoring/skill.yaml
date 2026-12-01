@@ -1,0 +1,8 @@
+apiVersion: ar.dev/v1alpha1
+kind: Skill
+metadata:
+  name: risk-scoring
+  tag: 1.0.0
+spec:
+  title: risk-scoring
+  description: "Scores each risk finding on likelihood and impact (1 to 5 each) and bands it High, Medium or Low. Use after risk-identification to produce the scored risk register."

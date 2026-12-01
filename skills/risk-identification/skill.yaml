@@ -1,0 +1,8 @@
+apiVersion: ar.dev/v1alpha1
+kind: Skill
+metadata:
+  name: risk-identification
+  tag: 1.0.0
+spec:
+  title: risk-identification
+  description: "Flags each gap or unfavorable term in a contract, quoting the exact clause text and page. Use after risk-assessment. A finding without a verbatim quote is invalid."

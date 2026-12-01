@@ -1,0 +1,8 @@
+apiVersion: ar.dev/v1alpha1
+kind: Skill
+metadata:
+  name: contract-intake
+  tag: 1.0.0
+spec:
+  title: contract-intake
+  description: "Validates contract uploads (1 to 10 PDF or Word files) and builds a contract profile: parties, dates, term, value, contract type and which side we represent. Use at the start of every contract review, before any clause or risk work."

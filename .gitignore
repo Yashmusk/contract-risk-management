@@ -1,0 +1,11 @@
+.env
+*.env
+!.env.example
+__pycache__/
+.venv/
+venv/
+node_modules/
+outputs/*
+!outputs/.gitkeep
+tests/contracts/*.pdf
+tests/contracts/*.docx
