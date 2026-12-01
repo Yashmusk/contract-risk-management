@@ -7,5 +7,5 @@ venv/
 node_modules/
 outputs/*
 !outputs/.gitkeep
-tests/contracts/*.pdf
-tests/contracts/*.docx
+# Sample contracts in tests/contracts are public/synthetic and ARE committed.
+# Never commit real customer or confidential contracts.

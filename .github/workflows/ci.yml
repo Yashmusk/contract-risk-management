@@ -51,5 +51,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest pyyaml jsonschema
+      - run: pip install pytest pyyaml jsonschema pymupdf
       - run: pytest -q tests
+      - name: Golden quotes appear verbatim in the sample contracts
+        run: python scripts/check_golden.py
