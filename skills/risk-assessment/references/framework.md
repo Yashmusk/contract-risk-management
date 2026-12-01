@@ -32,3 +32,25 @@ likelihood (1-5) x impact (1-5) = score 1-25.
 ## Step 4: Mitigation
 One action per risk, plus owner role and suggested wording:
 redline | fallback | escalate | accept (accept needs a reason).
+
+## Specific tests per category (apply every one; a category "meets" only if it passes ALL of them)
+
+- **liability**: Is there a cap? Is it mutual? Are indirect losses excluded? Are there uncapped carve-outs
+  against us? Does the text reference a liability clause that does not exist? Is the cap tied to the wrong
+  party names or a placeholder?
+- **indemnity**: Mutual? Limited to third-party claims? Does it cover IP infringement? Is it one-way against us?
+- **termination**: Can we terminate for convenience? Is the notice period reasonable? Do two clauses give
+  conflicting notice periods? Does only the other side have a convenience right? Is the cure period shorter
+  than 30 days?
+- **renewal**: Does it auto-renew? Is there a notice window and a price cap? Are start, end, effective or
+  expiry dates missing, ambiguous (for example 06/03/2024) or contradictory?
+- **payment**: Terms of 45 to 60 days? Late-payment interest or penalties? Can the other side set expenses or
+  prices unilaterally? Is set-off waived? Do two clauses give different payment periods?
+- **intellectual_property**: Who owns deliverables and custom work? Does the supplier keep rights to what we
+  pay for? Is IP ownership silent for custom development?
+- **data_privacy**: Are there personal-data terms (not just confidentiality)? Breach notification? A data
+  processing agreement? Is personal data carved out of the protected information?
+- **compliance_governing_law**: Is the governing law and venue stated and acceptable? Do jurisdictions in the
+  contract disagree? Is there an anti-bribery or compliance clause?
+
+A single category can have several issues. List each one separately.
