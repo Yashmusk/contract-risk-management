@@ -1,12 +1,12 @@
 ---
 name: risk-identification
-description: "Flags each gap or unfavorable term in a contract, quoting the exact clause text and page. Use after risk-assessment. A finding without a verbatim quote is invalid."
+description: "Flags each gap or unfavorable term for one risk category, quoting the exact clause text and page. Use after risk-assessment, once per category. A finding without a verbatim quote is invalid."
 ---
 
 # Risk identification
 
 ## When to use
-After risk-assessment. Turns every `deviates` or `missing` row into findings.
+After risk-assessment. Run once per category, so every category gets full attention.
 
 ## Rules (hard)
 - Every finding has: category, **verbatim quote**, page, and why it is a risk.
@@ -15,15 +15,22 @@ After risk-assessment. Turns every `deviates` or `missing` row into findings.
 - Choose the quote that best shows the problem *for that category*. A payment risk must quote the
   payment wording, not the indemnity clause next to it.
 - For a `missing` clause, set `evidence_type: "absence"` and quote the nearest anchor sentence
-  (for example the confidentiality, scope or governing-law sentence) with its page.
-- Use only the 8 category ids from the risk framework.
+  (for example the scope, confidentiality or governing-law sentence) with its page.
+- Use only the category ids from the risk framework.
 
-## Be exhaustive
-Examine all 8 categories yourself, even when the assessment says `meets`: the assessment can be wrong.
-One finding per distinct issue; a category can have several findings. Look for: one-sided terms against our side, unlimited or unclear amounts,
-penalties and interest, unilateral rights, automatic renewals, internal contradictions (for example two
-different notice periods or dates), wrong or placeholder party names, and protections that are missing.
-Terms that favour our side are not risks.
+## What to look for
+Work through the category's specific tests in the framework. One finding per distinct issue; a category can
+have several findings. Include gaps in a clause that exists (for example an indemnity with no defence or
+settlement procedure, a liability cap with uncapped exceptions, interest or liquidated damages with no
+calculation method, a breach-notice period with no security controls). Also flag internal contradictions
+(two different notice periods or dates), one-sided terms against our side, placeholders and
+inconsistent names or dates.
+
+`why_risk` must state the concrete facts: the numbers, durations and section numbers involved, and both
+values of any contradiction (for example "Section 3 gives 60 days, Section 21 gives 90 days").
+
+Do not flag what is acceptable: if the assessment says the category `meets`, return no findings unless a
+specific test clearly fails.
 
 ## Output
-Findings list (id, category, evidence_type, quote, page, why_risk) for risk-scoring.
+Findings for that category: `evidence_type`, `quote`, `page`, `why_risk`.

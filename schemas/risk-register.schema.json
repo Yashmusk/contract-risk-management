@@ -45,7 +45,8 @@
               "payment",
               "intellectual_property",
               "data_privacy",
-              "compliance_governing_law"
+              "compliance_governing_law",
+              "contractual_consistency"
             ]
           },
           "evidence_type": {
