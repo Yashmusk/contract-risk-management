@@ -18,7 +18,7 @@ def env() -> dict:
             if "=" in line and not line.lstrip().startswith("#"):
                 k, v = line.split("=", 1)
                 out[k.strip()] = v.strip()
-    out.update({k: v for k, v in os.environ.items() if k.startswith(("LLM_", "REGISTRY_"))})
+    out.update({k: v for k, v in os.environ.items() if k.startswith(("LLM_", "REGISTRY_", "LOCAL_SKILLS"))})
     return out
 
 
@@ -26,17 +26,17 @@ def model_name() -> str:
     return env().get("LLM_MODEL", "")
 
 
-def chat_json(system: str, user: str, max_tokens: int = 8000) -> dict:
+def chat_json(system: str, user: str, max_tokens: int = 8000, fast: bool = False) -> dict:
     cfg = env()
     if not cfg.get("LLM_API_KEY"):
         raise SystemExit("LLM_API_KEY missing: set it in .env")
     body = {
-        "model": cfg["LLM_MODEL"],
+        "model": (cfg.get("LLM_MODEL_FAST") or cfg["LLM_MODEL"]) if fast else cfg["LLM_MODEL"],
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "response_format": {"type": "json_object"},
         "max_tokens": max_tokens,
         "temperature": 0,
-        "reasoning_effort": cfg.get("LLM_REASONING_EFFORT", "medium"),
+        "reasoning_effort": cfg.get("LLM_REASONING_EFFORT_FAST", "low") if fast else cfg.get("LLM_REASONING_EFFORT", "medium"),
     }
     last_err = None
     for attempt in range(8):
