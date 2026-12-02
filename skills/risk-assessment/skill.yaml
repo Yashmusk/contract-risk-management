@@ -2,7 +2,7 @@ apiVersion: ar.dev/v1alpha1
 kind: Skill
 metadata:
   name: risk-assessment
-  tag: 1.0.0
+  tag: 1.1.0
 spec:
   title: risk-assessment
   description: "Applies the single risk framework to a contract: which of the 8 categories to check and what good looks like for our side. Use before risk-identification to produce the per-contract assessment checklist."
@@ -10,5 +10,5 @@ spec:
     repository:
       url: https://github.com/Yashmusk/contract-risk-management
       branch: main
-      commit: 87da1578eae300f4cec3e3a32ff7ce5c513e641a
+      commit: 0dcd4260f6825bdf094092160687b2bc84439f90
       subfolder: skills/risk-assessment
