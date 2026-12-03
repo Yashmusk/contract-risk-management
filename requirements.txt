@@ -2,3 +2,4 @@ pymupdf
 jsonschema
 pyyaml
 pytest
+pypdf
