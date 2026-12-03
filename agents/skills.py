@@ -43,7 +43,9 @@ def _get(url: str) -> str:
 
 
 def pins() -> dict:
-    return json.loads((ROOT / "registry" / "pins.json").read_text(encoding="utf-8"))
+    f = env().get("REGISTRY_PINS")  # e.g. registry/pins-1.0.0.json, to run an older version set
+    path = (ROOT / f) if f and not Path(f).is_absolute() else Path(f) if f else ROOT / "registry" / "pins.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _load_local(name: str) -> Skill:
