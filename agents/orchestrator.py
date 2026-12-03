@@ -51,7 +51,7 @@ def run(pdfs: list[Path], our_side: str = "buyer", auto: str | None = None, out:
         raise SystemExit(f"Unsupported file type (PDF or Word only): {bad}")
     out = out or ROOT / "outputs" / time.strftime("run_%Y%m%d_%H%M%S")
     t0 = time.time()
-    run_log = {"model": model_name(), "dev_local_skills": env().get("LOCAL_SKILLS") == "1", "our_side": our_side,
+    run_log = {"pins_file": env().get("REGISTRY_PINS", "registry/pins.json"), "model": model_name(), "dev_local_skills": env().get("LOCAL_SKILLS") == "1", "our_side": our_side,
                "contracts": [], "skills_used": {}}
     approved, plans = [], {}
 
@@ -77,7 +77,7 @@ def run(pdfs: list[Path], our_side: str = "buyer", auto: str | None = None, out:
             for s in ag["skills"]:
                 run_log["skills_used"][s["name"]] = s
         _write(d, "profile.json", intake["profile"]); _write(d, "clauses.json", intake["clauses"])
-        _write(d, "risk_register.json", risk["register"]); _write(d, "mitigation_plan.json", mit["plan"])
+        _write(d, "assessment.json", risk["assessment"]); _write(d, "risk_register.json", risk["register"]); _write(d, "mitigation_plan.json", mit["plan"])
         (d / "risk_register.md").write_text(register_markdown(risk["register"], mit["plan"]), encoding="utf-8")
         _write(d, "agent_logs.json", {"intake": intake["log"], "risk": risk["log"], "mitigation": mit["log"]})
         approved.append(risk["register"]); plans[pdf.stem] = mit["plan"]
