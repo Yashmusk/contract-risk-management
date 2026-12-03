@@ -1,7 +1,10 @@
 import re
 from pathlib import Path
 
-import pymupdf
+try:
+    import pymupdf  # fast; compiled library
+except Exception:  # noqa: BLE001  e.g. blocked by an Application Control policy
+    pymupdf = None
 
 
 def norm(s: str) -> str:
@@ -9,7 +12,13 @@ def norm(s: str) -> str:
 
 
 def read_pages(pdf: Path) -> list[str]:
-    return [p.get_text() for p in pymupdf.open(pdf)]
+    if pymupdf is not None:
+        try:
+            return [p.get_text() for p in pymupdf.open(pdf)]
+        except Exception:  # noqa: BLE001
+            pass
+    from pypdf import PdfReader  # pure-Python fallback, needs no compiled DLL
+    return [(pg.extract_text() or "") for pg in PdfReader(str(pdf)).pages]
 
 
 def tagged(pages: list[str]) -> str:
