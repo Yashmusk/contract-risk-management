@@ -90,7 +90,10 @@ def run(pdfs: list[Path], our_side: str = "buyer", auto: str | None = None, out:
         for s in skill_meta:
             run_log["skills_used"][s["name"]] = s
         _write(out, "portfolio_summary.json", {**summary, "patterns": patterns.get("patterns", [])})
-        reporter_agent.build_deck(slides, summary, out / "executive_deck.pptx")
+        try:
+            reporter_agent.build_deck(slides, summary, out / "executive_deck.pptx")
+        except RuntimeError as e:
+            print(f"  [warning] {e}")
     run_log.update({"approved_contracts": len(approved), "llm_calls": USAGE["calls"], "tokens": USAGE["tokens"],
                     "seconds": round(time.time() - t0, 1)})
     _write(out, "run_log.json", run_log)

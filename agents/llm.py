@@ -1,5 +1,6 @@
 """Thin Groq (OpenAI-compatible) chat client with JSON mode and rate-limit retries."""
 import json
+import re
 import os
 import time
 import urllib.error
@@ -58,6 +59,12 @@ def chat_json(system: str, user: str, max_tokens: int = 8000, fast: bool = False
             if e.code == 400 and "reasoning_effort" in detail:
                 body.pop("reasoning_effort", None)
                 continue
+            if e.code == 413:  # request bigger than the tokens-per-minute limit: shrink max_tokens and retry
+                m = re.search(r"Limit (\d+), Requested (\d+)", detail)
+                new = body["max_tokens"] - ((int(m.group(2)) - int(m.group(1))) + 300) if m else 0
+                if new >= 1200:
+                    body["max_tokens"] = new
+                    continue
             if e.code in (429, 500, 502, 503, 504):
                 wait = min(float(e.headers.get("Retry-After") or 5 * (attempt + 1)), 60)
                 time.sleep(wait)
