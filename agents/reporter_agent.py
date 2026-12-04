@@ -4,15 +4,20 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from pptx import Presentation
-from pptx.dml.color import RGBColor
-from pptx.util import Inches, Pt
+try:
+    from pptx import Presentation
+    from pptx.dml.color import RGBColor
+    from pptx.util import Inches, Pt
+    PPTX_OK = True
+except Exception:  # noqa: BLE001  e.g. lxml blocked by an Application Control policy
+    PPTX_OK = False
 
 from .common import ask
 from .skills import load_skill
 
-NAVY, GREY = RGBColor(0x1F, 0x2A, 0x44), RGBColor(0x55, 0x5B, 0x66)
-BAND_COLOR = {"High": RGBColor(0xC0, 0x39, 0x2B), "Medium": RGBColor(0xE0, 0x8E, 0x0B),
+if PPTX_OK:
+  NAVY, GREY = RGBColor(0x1F, 0x2A, 0x44), RGBColor(0x55, 0x5B, 0x66)
+  BAND_COLOR = {"High": RGBColor(0xC0, 0x39, 0x2B), "Medium": RGBColor(0xE0, 0x8E, 0x0B),
               "Low": RGBColor(0x2E, 0x8B, 0x57)}
 
 
@@ -61,6 +66,8 @@ def narrative(summary: dict, mitigations: dict) -> tuple[dict, list, list]:
 
 
 def build_deck(slides: list[dict], summary: dict, path: Path) -> None:
+    if not PPTX_OK:
+        raise RuntimeError("python-pptx unavailable (blocked library); deck skipped")
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     blank = prs.slide_layouts[6]
